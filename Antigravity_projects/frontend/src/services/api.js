@@ -67,6 +67,47 @@ export const getTodayChallenge = async () => {
   return data;
 };
 
+export const getTodayProgress = async (challengeId) => {
+  const response = await fetch(`${API_URL}/progress/today/${challengeId}`, {
+    method: 'GET',
+    headers: getAuthHeaders(),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to fetch progress');
+  return data;
+};
+
+export const markTaskProgress = async (taskId, challengeId, status) => {
+  const response = await fetch(`${API_URL}/progress/mark`, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify({ taskId, challengeId, status }),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to update progress');
+  return data;
+};
+
+export const getLeaderboard = async () => {
+  const response = await fetch(`${API_URL}/leaderboard`, {
+    method: 'GET',
+    headers: getAuthHeaders(),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to fetch leaderboard');
+  return data;
+};
+
+export const getMyGroup = async () => {
+  const response = await fetch(`${API_URL}/groups/my-group`, {
+    method: 'GET',
+    headers: getAuthHeaders(),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || 'Failed to fetch group');
+  return data;
+};
+
 export const createGroup = async (name) => {
   const response = await fetch(`${API_URL}/groups/create`, {
     method: 'POST',
@@ -86,46 +127,5 @@ export const joinGroup = async (inviteCode) => {
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Failed to join group');
-  return data;
-};
-
-export const getMyGroup = async () => {
-  const response = await fetch(`${API_URL}/groups/my-group`, {
-    method: 'GET',
-    headers: getAuthHeaders(),
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Failed to fetch group');
-  return data;
-};
-
-export const getTodayProgress = async (challengeId) => {
-  const response = await fetch(`${API_URL}/progress/today/${challengeId}`, {
-    method: 'GET',
-    headers: getAuthHeaders(),
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Failed to fetch progress');
-  return data;
-};
-
-export const markTaskProgress = async (taskId, challengeId, status) => {
-  const response = await fetch(`${API_URL}/progress/mark`, {
-    method: 'POST',
-    headers: getAuthHeaders(),
-    body: JSON.stringify({ taskId, challengeId, status }),
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Failed to mark task');
-  return data;
-};
-
-export const getLeaderboard = async () => {
-  const response = await fetch(`${API_URL}/leaderboard`, {
-    method: 'GET',
-    headers: getAuthHeaders(),
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Failed to fetch leaderboard');
   return data;
 };

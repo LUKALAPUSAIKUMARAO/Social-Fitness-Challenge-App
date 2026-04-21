@@ -24,7 +24,10 @@ const signup = async (req, res) => {
       expiresIn: '7d',
     });
 
-    res.status(201).json({ user: newUser, token });
+    res.status(201).json({ 
+      user: { id: newUser.id, name: newUser.name, email: newUser.email }, 
+      token 
+    });
   } catch (error) {
     console.error('Signup error:', error);
     res.status(500).json({ error: 'Internal server error' });
